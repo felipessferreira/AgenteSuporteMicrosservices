@@ -1,0 +1,28 @@
+<!--
+  MICROSERVIÇO DO AGENTE DE IA
+  - Recebe a mensagem do usuário (HTTP, via Gateway) e conversa com o LLM usando Semantic Kernel.
+  - Ferramentas (tool calling):
+      * buscar_documentacao → RAG local (arquivos .md da pasta Documentacao)
+      * abrir/consultar/listar tickets → NÃO acessa banco: pede ao serviço de Tickets via RPC no RabbitMQ
+  - Publica o evento "agente.ferramenta.executada" a cada ferramenta chamada (auditoria).
+-->
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <!-- Guarda a chave da IA fora do código: botão direito no projeto > "Manage User Secrets" no Visual Studio. -->
+    <UserSecretsId>agente-suporte-microservicos-agente</UserSecretsId>
+    <!-- O conector do Google ainda é marcado como experimental no Semantic Kernel. -->
+    <NoWarn>$(NoWarn);SKEXP0070</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\BuildingBlocks\AgenteSuporte.Mensageria\AgenteSuporte.Mensageria.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.SemanticKernel" />
+    <PackageReference Include="Microsoft.SemanticKernel.Connectors.AzureOpenAI" />
+    <PackageReference Include="Microsoft.SemanticKernel.Connectors.Google" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Copia a documentação interna (base do RAG) para a pasta de saída. -->
+    <None Update="Documentacao\**\*.md" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

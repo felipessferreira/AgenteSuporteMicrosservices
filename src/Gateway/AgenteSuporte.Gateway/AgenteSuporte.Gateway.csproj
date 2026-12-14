@@ -1,0 +1,12 @@
+<!--
+  API GATEWAY (YARP - "Yet Another Reverse Proxy", da Microsoft)
+  Ponto de entrada ÚNICO do sistema. O front-end só conhece http://localhost:5000;
+  o Gateway encaminha cada rota para o microserviço certo.
+  Vantagens: o cliente não precisa saber quantos serviços existem nem onde estão, e
+  autenticação, CORS e rate limiting podem ficar centralizados aqui.
+-->
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <PackageReference Include="Yarp.ReverseProxy" />
+  </ItemGroup>
+</Project>

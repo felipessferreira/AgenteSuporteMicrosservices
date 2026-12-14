@@ -1,0 +1,14 @@
+<!--
+  Directory.Build.props é lido AUTOMATICAMENTE pelo MSBuild em todos os projetos (.csproj) desta pasta e subpastas.
+  Assim, configurações comuns ficam em um lugar só, e cada .csproj fica pequeno.
+-->
+<Project>
+  <PropertyGroup>
+    <!-- .NET 10 é a versão LTS (suporte de longo prazo) que acompanha o Visual Studio 2026. -->
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+  </PropertyGroup>
+</Project>

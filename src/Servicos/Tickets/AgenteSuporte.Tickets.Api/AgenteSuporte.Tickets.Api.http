@@ -1,0 +1,17 @@
+# Chamadas DIRETAS ao serviço de Tickets (sem passar pelo Gateway). Útil para testar o serviço isolado.
+@tickets = http://localhost:5102
+
+### Lista os tickets abertos
+GET {{tickets}}/api/tickets
+
+### Abre um ticket pela REST (publica o evento "ticket.aberto": veja os logs de Notificações e Auditoria)
+POST {{tickets}}/api/tickets
+Content-Type: application/json
+
+{ "titulo": "Build quebrado na main", "descricao": "O pipeline falha no passo de testes desde o último merge.", "prioridade": "Alta" }
+
+### Consulta um ticket
+GET {{tickets}}/api/tickets/1
+
+### Saúde (inclui a conexão com o RabbitMQ)
+GET {{tickets}}/health

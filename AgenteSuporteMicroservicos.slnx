@@ -1,0 +1,36 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".gitignore" />
+    <File Path="AgenteSuporteMicroservicos.slnLaunch" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+    <File Path="docker-compose.yml" />
+    <File Path="README.md" />
+  </Folder>
+  <Folder Name="/src/" />
+  <Folder Name="/src/BuildingBlocks/">
+    <Project Path="src/BuildingBlocks/AgenteSuporte.Contratos/AgenteSuporte.Contratos.csproj" />
+    <Project Path="src/BuildingBlocks/AgenteSuporte.Mensageria/AgenteSuporte.Mensageria.csproj" />
+  </Folder>
+  <Folder Name="/src/Gateway/">
+    <Project Path="src/Gateway/AgenteSuporte.Gateway/AgenteSuporte.Gateway.csproj" />
+  </Folder>
+  <Folder Name="/src/Servicos/" />
+  <Folder Name="/src/Servicos/Agente/">
+    <Project Path="src/Servicos/Agente/AgenteSuporte.Agente.Api/AgenteSuporte.Agente.Api.csproj" />
+  </Folder>
+  <Folder Name="/src/Servicos/Auditoria/">
+    <Project Path="src/Servicos/Auditoria/AgenteSuporte.Auditoria.Worker/AgenteSuporte.Auditoria.Worker.csproj" />
+  </Folder>
+  <Folder Name="/src/Servicos/Notificacoes/">
+    <Project Path="src/Servicos/Notificacoes/AgenteSuporte.Notificacoes.Worker/AgenteSuporte.Notificacoes.Worker.csproj" />
+  </Folder>
+  <Folder Name="/src/Servicos/Tickets/">
+    <Project Path="src/Servicos/Tickets/AgenteSuporte.Tickets.Api/AgenteSuporte.Tickets.Api.csproj" />
+    <Project Path="src/Servicos/Tickets/AgenteSuporte.Tickets.Domain/AgenteSuporte.Tickets.Domain.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/AgenteSuporte.Mensageria.Tests/AgenteSuporte.Mensageria.Tests.csproj" />
+    <Project Path="tests/AgenteSuporte.Tickets.Domain.Tests/AgenteSuporte.Tickets.Domain.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,19 @@
+<!--
+  MENSAGERIA: encapsula TODO o código do RabbitMQ.Client (conexão, canais, filas, ack, retry, RPC).
+  Os microserviços só enxergam abstrações simples: IPublicadorEventos, IClienteRpc,
+  ConsumidorEventosBase<T> e ServidorRpcBase<TReq,TResp>.
+  Se um dia trocar RabbitMQ por Azure Service Bus ou Kafka, só este projeto muda.
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\AgenteSuporte.Contratos\AgenteSuporte.Contratos.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Cliente oficial do RabbitMQ para .NET (versão 7: API 100% assíncrona). -->
+    <PackageReference Include="RabbitMQ.Client" />
+    <!-- BackgroundService, ILogger, IOptions e Health Checks. -->
+    <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" />
+    <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" />
+    <PackageReference Include="Microsoft.Extensions.Diagnostics.HealthChecks" />
+  </ItemGroup>
+</Project>

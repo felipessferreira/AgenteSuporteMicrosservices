@@ -1,0 +1,14 @@
+<!--
+  WORKER DE NOTIFICAÇÕES (Worker Service: não tem HTTP, só processa mensagens em segundo plano)
+  Assina o evento "ticket.aberto" e avisa a equipe de suporte.
+  Hoje a "notificação" é um log; trocar por e-mail/Teams/Slack é implementar INotificador.
+-->
+<Project Sdk="Microsoft.NET.Sdk.Worker">
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\BuildingBlocks\AgenteSuporte.Mensageria\AgenteSuporte.Mensageria.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Host genérico do .NET: DI, configuração, logging e execução de BackgroundServices. -->
+    <PackageReference Include="Microsoft.Extensions.Hosting" />
+  </ItemGroup>
+</Project>

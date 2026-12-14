@@ -1,0 +1,42 @@
+# Infraestrutura para desenvolvimento local. Suba com:  docker compose up -d
+# Os microserviços .NET rodam pelo Visual Studio (F5); aqui ficam só as dependências.
+services:
+
+  # Broker de mensagens.
+  #   5672  = porta AMQP, usada pelos serviços
+  #   15672 = painel web de administração: http://localhost:15672 (usuário agente / senha agente123)
+  #           Lá dá para VER as exchanges, filas, bindings e as mensagens passando: ótimo para explicar.
+  rabbitmq:
+    image: rabbitmq:4-management
+    container_name: agente-suporte-rabbitmq
+    environment:
+      # O usuário padrão "guest" só funciona em localhost DENTRO do container; por isso criamos outro.
+      # Somente para desenvolvimento: em produção, use segredos.
+      RABBITMQ_DEFAULT_USER: agente
+      RABBITMQ_DEFAULT_PASS: agente123
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - rabbitmq-dados:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # SQL Server OPCIONAL. Por padrão o serviço de Tickets usa o LocalDB que vem com o Visual Studio.
+  # Para usar este container, troque a ConnectionStrings:TicketsDb do Tickets.Api por:
+  #   Server=localhost,1433;Database=AgenteSuporte_Tickets;User Id=sa;Password=Senha_Forte_123!;TrustServerCertificate=True
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: agente-suporte-sql
+    profiles: ["sql"]   # só sobe com: docker compose --profile sql up -d
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "Senha_Forte_123!"
+    ports:
+      - "1433:1433"
+
+volumes:
+  rabbitmq-dados:

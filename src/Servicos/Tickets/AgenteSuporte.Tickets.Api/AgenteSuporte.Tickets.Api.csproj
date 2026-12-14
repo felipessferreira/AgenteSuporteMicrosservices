@@ -1,0 +1,16 @@
+<!--
+  MICROSERVIÇO DE TICKETS
+  - Dono EXCLUSIVO do banco de tickets (padrão "Database per Service"): nenhum outro serviço acessa o SQL Server dele.
+  - Expõe: REST (/api/tickets) para humanos/front-end e RPC no RabbitMQ para o Agente.
+  - Publica o evento "ticket.aberto" para quem quiser reagir (Notificações, Auditoria).
+  Organização interna em pastas (Aplicacao, Infraestrutura, Mensageria) seguindo Clean Architecture.
+-->
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <ProjectReference Include="..\AgenteSuporte.Tickets.Domain\AgenteSuporte.Tickets.Domain.csproj" />
+    <ProjectReference Include="..\..\..\BuildingBlocks\AgenteSuporte.Mensageria\AgenteSuporte.Mensageria.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" />
+  </ItemGroup>
+</Project>

@@ -361,3 +361,9 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+## ---- Específicos do AgenteSuporteMicroservicos ----
+# Dependências e build do front-end (React/Vite)
+node_modules/
+frontend/dist/
+# Arquivo gerado pelo worker de Auditoria
+auditoria-eventos.jsonl

@@ -1,0 +1,6 @@
+<!--
+  DOMÍNIO do microserviço de Tickets. Não depende de NENHUM pacote externo:
+  nem EF Core, nem RabbitMQ, nem ASP.NET. Só regras de negócio puras (fáceis de testar).
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+</Project>

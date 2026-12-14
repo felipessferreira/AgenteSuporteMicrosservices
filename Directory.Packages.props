@@ -1,0 +1,35 @@
+<!--
+  Central Package Management (CPM): as VERSÕES de todos os pacotes NuGet ficam aqui.
+  Os .csproj só dizem QUAL pacote usam (<PackageReference Include="..." /> sem Version).
+  Vantagem em microserviços: todos os serviços usam a mesma versão do RabbitMQ.Client, do EF etc.,
+  e atualizar uma dependência é mudar uma linha.
+-->
+<Project>
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Mensageria -->
+    <PackageVersion Include="RabbitMQ.Client" Version="7.3.0" />
+    <PackageVersion Include="Microsoft.Extensions.Hosting.Abstractions" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.Extensions.Diagnostics.HealthChecks" Version="10.0.16" />
+
+    <!-- Gateway -->
+    <PackageVersion Include="Yarp.ReverseProxy" Version="2.3.0" />
+
+    <!-- Tickets (persistência) -->
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.16" />
+
+    <!-- Agente (IA) -->
+    <PackageVersion Include="Microsoft.SemanticKernel" Version="1.83.0" />
+    <PackageVersion Include="Microsoft.SemanticKernel.Connectors.AzureOpenAI" Version="1.83.0" />
+    <PackageVersion Include="Microsoft.SemanticKernel.Connectors.Google" Version="1.83.0-alpha" />
+
+    <!-- Testes -->
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+    <PackageVersion Include="xunit" Version="2.9.3" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="3.1.5" />
+  </ItemGroup>
+</Project>

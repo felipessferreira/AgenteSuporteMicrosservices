@@ -1,0 +1,8 @@
+<!--
+  CONTRATOS: os "formatos" das mensagens que trafegam pelo RabbitMQ.
+  É a única coisa que os microserviços compartilham entre si. Não tem lógica, não depende de pacote nenhum.
+  Regra de ouro: evolua os contratos de forma COMPATÍVEL (só adicione campos opcionais), porque
+  produtor e consumidor podem estar em versões diferentes durante um deploy.
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+</Project>

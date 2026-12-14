@@ -1,0 +1,14 @@
+<!--
+  WORKER DE AUDITORIA
+  Assina TODOS os eventos (binding "#") e grava cada um em um arquivo JSON Lines.
+  Mostra o poder da exchange TOPIC: um novo evento criado amanhã já será auditado sem mudar nada aqui.
+-->
+<Project Sdk="Microsoft.NET.Sdk.Worker">
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\BuildingBlocks\AgenteSuporte.Mensageria\AgenteSuporte.Mensageria.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Host genérico do .NET: DI, configuração, logging e execução de BackgroundServices. -->
+    <PackageReference Include="Microsoft.Extensions.Hosting" />
+  </ItemGroup>
+</Project>

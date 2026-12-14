@@ -1,0 +1,21 @@
+[
+  {
+    "Name": "Todos os microserviços",
+    "Projects": [
+      { "Path": "src\\Gateway\\AgenteSuporte.Gateway\\AgenteSuporte.Gateway.csproj", "Action": "Start", "DebugTarget": "http" },
+      { "Path": "src\\Servicos\\Agente\\AgenteSuporte.Agente.Api\\AgenteSuporte.Agente.Api.csproj", "Action": "Start", "DebugTarget": "http" },
+      { "Path": "src\\Servicos\\Tickets\\AgenteSuporte.Tickets.Api\\AgenteSuporte.Tickets.Api.csproj", "Action": "Start", "DebugTarget": "http" },
+      { "Path": "src\\Servicos\\Notificacoes\\AgenteSuporte.Notificacoes.Worker\\AgenteSuporte.Notificacoes.Worker.csproj", "Action": "Start" },
+      { "Path": "src\\Servicos\\Auditoria\\AgenteSuporte.Auditoria.Worker\\AgenteSuporte.Auditoria.Worker.csproj", "Action": "Start" }
+    ]
+  },
+  {
+    "Name": "Somente Tickets + Workers (sem IA)",
+    "Projects": [
+      { "Path": "src\\Gateway\\AgenteSuporte.Gateway\\AgenteSuporte.Gateway.csproj", "Action": "Start", "DebugTarget": "http" },
+      { "Path": "src\\Servicos\\Tickets\\AgenteSuporte.Tickets.Api\\AgenteSuporte.Tickets.Api.csproj", "Action": "Start", "DebugTarget": "http" },
+      { "Path": "src\\Servicos\\Notificacoes\\AgenteSuporte.Notificacoes.Worker\\AgenteSuporte.Notificacoes.Worker.csproj", "Action": "Start" },
+      { "Path": "src\\Servicos\\Auditoria\\AgenteSuporte.Auditoria.Worker\\AgenteSuporte.Auditoria.Worker.csproj", "Action": "Start" }
+    ]
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "AgenteSuporte.Auditoria.Worker": {
+      "commandName": "Project",
+      "environmentVariables": {
+        "DOTNET_ENVIRONMENT": "Development"
+      }
+    }
+  }
+}
