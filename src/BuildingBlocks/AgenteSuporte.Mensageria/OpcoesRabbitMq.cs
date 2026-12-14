@@ -7,7 +7,9 @@ public sealed class OpcoesRabbitMq
 {
     public const string Secao = "RabbitMq";
 
-    public string Host { get; set; } = "localhost";
+    // 127.0.0.1 em vez de "localhost": no Windows, "localhost" pode resolver primeiro para IPv6 (::1),
+    // e a ponte de portas do Docker Desktop/WSL às vezes derruba essas conexões.
+    public string Host { get; set; } = "127.0.0.1";
 
     /// <summary>5672 = porta AMQP (aplicações). A 15672 é só a tela de administração web.</summary>
     public int Porta { get; set; } = 5672;
