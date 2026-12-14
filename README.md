@@ -230,19 +230,3 @@ AgenteSuporteMicroservicos.slnx
    `notificacoes.ticket-aberto` no painel. Suba o worker de novo: ela é processada. *Nada se perdeu.*
 5. **Pare o Tickets.Api** e peça para listar tickets: depois de 15 s o agente responde que o serviço está
    indisponível, e o resto do sistema continua de pé (**isolamento de falhas**).
-
----
-
-## 8. Próximos passos (bons para discutir em entrevista)
-
-1. **Transactional Outbox** no Tickets: hoje o evento é publicado *depois* do `SaveChanges` (*dual write*).
-   Se o RabbitMQ cair nesse intervalo, o evento se perde. O Outbox grava o evento numa tabela na mesma
-   transação, e um worker publica depois (veja o comentário em `TicketAppService.cs`).
-2. **Inbox / idempotência** nos consumidores usando o `MessageId`.
-3. **Retry com atraso real** (fila de espera com TTL ou o plugin *delayed message exchange*), sem ocupar o consumidor.
-4. **OpenTelemetry** com *trace* distribuído: propagar o `traceparent` nos cabeçalhos AMQP para ver
-   Gateway → Agente → RabbitMQ → Tickets num único rastro.
-5. **.NET Aspire** para orquestrar tudo (RabbitMQ, SQL, serviços) com um painel de observabilidade.
-6. **Dockerfile por serviço** e deploy em Kubernetes, usando o `/health` como *liveness/readiness probe*.
-7. **Histórico de conversas no Redis**, para o Agente poder ter várias instâncias (hoje o histórico fica em memória).
-8. **Base de conhecimento como microserviço próprio**, com embeddings e banco vetorial.
