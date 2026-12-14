@@ -1,4 +1,5 @@
 using System.ClientModel;
+using System.ClientModel.Primitives;
 using AgenteSuporte.Agente.Api.Agente;
 using AgenteSuporte.Agente.Api.Conhecimento;
 using AgenteSuporte.Agente.Api.IA;
@@ -65,7 +66,14 @@ internal static class ConfiguracaoServicos
 
                 var cliente = new OpenAIClient(
                     new ApiKeyCredential(opcoes.ApiKey),
-                    new OpenAIClientOptions { Endpoint = new Uri(opcoes.Endpoint) });
+                    new OpenAIClientOptions
+                    {
+                        Endpoint = new Uri(opcoes.Endpoint),
+                        // FALHAR RÁPIDO: com o provedor sobrecarregado, é melhor avisar o usuário em segundos
+                        // do que deixá-lo esperando minutos até o Gateway desistir (HTTP 504).
+                        NetworkTimeout = TimeSpan.FromSeconds(opcoes.TimeoutSegundos),
+                        RetryPolicy = new ClientRetryPolicy(maxRetries: opcoes.MaximoNovasTentativas)
+                    });
 
                 kernelBuilder.AddOpenAIChatCompletion(modelId: opcoes.Modelo, openAIClient: cliente);
                 services.AddSingleton<IFabricaConfiguracaoExecucao, FabricaConfiguracaoOpenAI>();

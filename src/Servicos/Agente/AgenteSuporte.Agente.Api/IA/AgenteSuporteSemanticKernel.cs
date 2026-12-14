@@ -60,13 +60,22 @@ internal sealed class AgenteSuporteSemanticKernel : IAgenteSuporte
             {
                 resposta = await _chat.GetChatMessageContentAsync(sessao.Historico, configuracao, _kernel, ct);
             }
-            catch (Exception ex) when (ex is not OperationCanceledException)
+            // "when (!ct.IsCancellationRequested)": só deixa passar o cancelamento feito pelo USUÁRIO
+            // (ele fechou a aba). Um timeout do provedor também é uma OperationCanceledException,
+            // mas é uma falha do provedor e precisa virar a mensagem amigável abaixo.
+            catch (Exception ex) when (!ct.IsCancellationRequested)
             {
                 // Sem resposta, a mensagem do usuário não pode ficar no histórico: a próxima chamada
                 // enviaria duas mensagens de usuário seguidas (e mensagens de ferramenta órfãs).
                 RemoverMensagensDesde(sessao.Historico, mensagem);
                 var http = ex as HttpOperationException;
-                var mensagemUsuario = (int?)http?.StatusCode switch
+                // Timeout pode chegar "puro" ou embrulhado pelo retry ("Retry failed after 2 tries").
+                var expirou = ex is OperationCanceledException
+                              || ex.InnerException is OperationCanceledException
+                              || (ex is AggregateException agregada && agregada.InnerExceptions.Any(e => e is OperationCanceledException));
+                var mensagemUsuario = expirou
+                    ? "O provedor de IA não respondeu a tempo (provavelmente sobrecarregado). Tente novamente ou troque de modelo."
+                    : (int?)http?.StatusCode switch
                 {
                     429 => "O provedor de IA atingiu o limite de uso (cota). Tente novamente mais tarde ou troque de modelo/plano.",
                     401 or 403 => "A chave de API do provedor de IA é inválida ou não tem permissão. Verifique IA:ApiKey.",

@@ -30,7 +30,7 @@ var app = builder.Build();
 app.UseExceptionHandler();
 
 app.MapPost("/api/agente/conversas/{sessaoId}/mensagens",
-    async (string sessaoId, EnviarMensagemRequest request, IAgenteSuporte agente, CancellationToken ct) =>
+    async (string sessaoId, EnviarMensagemRequest request, IAgenteSuporte agente, ILogger<Program> logger, CancellationToken ct) =>
     {
         if (string.IsNullOrWhiteSpace(request.Mensagem))
             return Results.ValidationProblem(new Dictionary<string, string[]>
@@ -38,8 +38,19 @@ app.MapPost("/api/agente/conversas/{sessaoId}/mensagens",
                 ["mensagem"] = ["A mensagem é obrigatória."]
             });
 
-        var resposta = await agente.ConversarAsync(sessaoId, request.Mensagem, ct);
-        return Results.Ok(resposta);
+        try
+        {
+            var resposta = await agente.ConversarAsync(sessaoId, request.Mensagem, ct);
+            return Results.Ok(resposta);
+        }
+        catch (FalhaProvedorIAException ex)
+        {
+            // Falha do LLM é um erro ESPERADO (provedor fora do ar, cota, chave...), então é tratada aqui mesmo.
+            // Se a exceção "escapasse" do endpoint, o Visual Studio pararia nela ao depurar (Exception User-Unhandled)
+            // e congelaria TODOS os serviços da sessão de debug, deixando a tela em "Pensando…".
+            logger.LogError(ex, "Falha no provedor de IA. Resposta do provedor: {Detalhes}", ex.DetalhesTecnicos);
+            return Results.Problem(title: "Falha no provedor de IA", detail: ex.Message, statusCode: StatusCodes.Status502BadGateway);
+        }
     });
 
 app.MapHealthChecks("/health");
